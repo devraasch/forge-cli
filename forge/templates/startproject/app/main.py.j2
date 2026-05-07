@@ -1,0 +1,27 @@
+"""Aplicação FastAPI com healthcheck e roteadores por app declarados em forge.yaml."""
+
+from __future__ import annotations
+
+from fastapi import FastAPI
+
+{% for slug in manifest.apps %}
+{% if style == "practical" %}
+from apps.{{ slug }}.routes import router as _router_{{ slug }}
+{% else %}
+from apps.{{ slug }}.presentation.http.routes import router as _router_{{ slug }}
+{% endif %}
+{% endfor %}
+
+app = FastAPI(
+    title="{{ project_name.replace('_', ' ').title() }}",
+    version="0.1.0",
+)
+
+{% for slug in manifest.apps %}
+app.include_router(_router_{{ slug }}, prefix="/{{ slug }}", tags=["{{ slug }}"])
+
+{% endfor %}
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}

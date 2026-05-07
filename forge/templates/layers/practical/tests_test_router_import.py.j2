@@ -1,0 +1,7 @@
+"""Garante que o router deste app importa."""
+
+from apps.{{ app_slug }}.routes import router
+
+
+def test_router_existe():
+    assert router is not None

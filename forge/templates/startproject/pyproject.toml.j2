@@ -1,0 +1,45 @@
+[project]
+name = "{{ project_name }}"
+version = "0.1.0"
+description = "API FastAPI gerada com Forge."
+readme = "README.md"
+requires-python = "{{ manifest.python.version }}"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.32,<1",
+    "pyyaml>=6,<7",
+{% if manifest.features.pydantic_settings %}
+    "pydantic-settings>=2,<3",
+{% endif %}
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*", "apps*"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.27,<1",
+    "pytest>=8,<9",
+    "ruff>=0.8,<1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "apps"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["app", "apps", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "apps"]

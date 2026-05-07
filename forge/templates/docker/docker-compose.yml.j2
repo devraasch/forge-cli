@@ -1,0 +1,12 @@
+# Compose mínimo (FastAPI apenas). Copie `.env.example` para `.env` antes de subir.
+services:
+  app:
+    build: .
+    ports:
+      - "{{ http_port }}:{{ http_port }}"
+    env_file:
+      - .env
+{% if compose_dev_mount %}
+    volumes:
+      - .:/app
+{% endif %}

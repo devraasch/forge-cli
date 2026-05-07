@@ -1,0 +1,19 @@
+FROM docker.io/library/python:{{ python_version }}-slim-bookworm
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH="/app/.venv/bin:${PATH}"
+
+WORKDIR /app
+
+COPY pyproject.toml README.md forge.yaml ./
+COPY app ./app/
+COPY apps ./apps/
+
+RUN uv sync --no-cache --no-dev
+
+EXPOSE {{ http_port }}
+
+CMD ["uvicorn", "{{ uvicorn_app }}", "--host", "0.0.0.0", "--port", "{{ http_port }}"]

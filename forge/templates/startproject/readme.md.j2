@@ -1,0 +1,28 @@
+# {{ project_name }}
+
+Projeto FastAPI criado com [Forge](https://github.com/) (exemplo de link — ajuste ao repositório real).
+
+## Requisitos
+
+- Python {{ manifest.python.version }}
+- [uv](https://docs.astral.sh/uv/)
+
+## Uso
+
+```bash
+uv sync --all-groups
+uv run uvicorn app.main:app --reload
+```
+
+Healthcheck: `GET /health`
+
+## Comandos Forge (no repo do CLI)
+
+Dentro deste diretório:
+
+```bash
+forge startapp nome_do_app
+forge tree
+forge check
+forge doctor
+```
